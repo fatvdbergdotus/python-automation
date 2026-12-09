@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Blogs</title>
+</head>
+<body>
+    <h1>All Blogs</h1>
+    {% for blog in blogs %}
+        <h2>{{ blog.title }}</h2>
+        <p>{{ blog.content }}</p>
+        {% if blog.image %}
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="max-width: 300px;">
+        {% endif %}
+        <small>Created at: {{ blog.created_at }}</small>
+        <hr>
+    {% endfor %}
+    {% if blogs|length == 0 %}
+        <p>No blogs available.</p>
+    {% endif %}
+</body>
+</html>
