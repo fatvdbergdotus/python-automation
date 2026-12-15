@@ -4,14 +4,15 @@
     <title>All Blogs</title>
 </head>
 <body>
+    <h2>Freek has written {{ blogs_count }} blog{{ blogs_count|pluralize }}. Showing {{ blogs|length }}.</h2>
     <h1>All Blogs</h1>
     {% for blog in blogs %}
-        <h2>{{ blog.title }}</h2>
-        <p>{{ blog.content }}</p>
+        <h2><a href="{% url 'blog:blog_detail' blog.id %}">{{ blog.title }}</a></h2>
+        <p>{{ blog.content|striptags|truncatewords:30 }}</p><!-- truncate to 30 words and remove HTML tags -->
         {% if blog.image %}
             <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="max-width: 300px;">
         {% endif %}
-        <small>Created at: {{ blog.created_at }}</small>
+        <small>Created at: {{ blog.created_at | date:"F j, Y, g:i a" }}</small><!-- https://docs.djangoproject.com/en/6.1/ref/templates/builtins/  -->
         <hr>
     {% endfor %}
     {% if blogs|length == 0 %}

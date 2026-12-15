@@ -7,5 +7,6 @@ class Blog(models.Model):
     image = models.ImageField(upload_to='blog_images/', blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return self.title
+    def __str__(self): # return a human-readable string representation of the model (for instance, in the admin interface)
+            return self.title
+    
