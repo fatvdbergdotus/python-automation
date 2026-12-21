@@ -1,0 +1,16 @@
+<html>
+<head>
+    <title>Edit Todo</title>
+</head>
+<body>
+    {% extends 'todo/base.html' %}
+    {% block content %}
+    <h1>Edit Todo</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'todo/base.html' %}
+{% block title %}Log in · Taskflow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="page-heading text-center">
+            <div class="eyebrow">Welcome back</div>
+            <h1>Good to see you.</h1>
+            <p class="subheading">Log in to pick up where you left off.</p>
+        </div>
+        <section class="panel">
+            {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary w-100 mt-2" type="submit">Log in</button>
+            </form>
+            <p class="text-center text-secondary mt-4 mb-0">New to Taskflow? <a href="{% url 'signupuser' %}">Create an account</a></p>
+        </section>
+    </div>
+</div>
+{% endblock %}

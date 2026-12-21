@@ -1,0 +1,21 @@
+<html>
+<head>
+    <title>View Todo</title>
+</head>
+<body>
+    {% extends 'todo/base.html' %}
+    {% block content %}
+    <h1>{{ todo.title }}</h1>
+    {% if todo.important %}
+        <p><strong>Important</strong></p>
+    {% endif %}
+    {% if todo.description %}
+        <p>{{ todo.description }}</p>
+    {% endif %}
+    <p><a href="{% url 'todolist' %}">Back to Todo List</a></p>
+    <p><a href="{% url 'completetodo' todo.id %}">Mark as Completed</a></p>
+    <p><a href="{% url 'deletetodo' todo.id %}">Delete Todo</a></p>
+    <p><a href="{% url 'edittodo' todo.id %}">Edit Todo</a></p>
+    {% endblock %}
+</body>
+</html>

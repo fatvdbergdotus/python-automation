@@ -1,0 +1,32 @@
+{% extends 'todo/base.html' %}
+{% block title %}{{ todo.title }} · Taskflow{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div class="eyebrow">Task details</div>
+    <h1>{{ todo.title }}</h1>
+    {% if todo.important %}<span class="important-tag">★ Important</span>{% endif %}
+</div>
+<section class="panel">
+    {% if todo.description %}
+        <p class="detail-description mb-4">{{ todo.description|linebreaksbr }}</p>
+    {% else %}
+        <p class="subheading mb-4">There is no description for this task.</p>
+    {% endif %}
+    <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+        <a class="btn btn-outline-secondary" href="{% url 'todolist' %}">Back to tasks</a>
+        {% if not todo.date_completed %}
+            <form method="POST" action="{% url 'completetodo' todo.id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-success" type="submit">Mark as completed</button>
+            </form>
+        {% else %}
+            <form method="POST" action="{% url 'notcompletetodo' todo.id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-warning" type="submit">Mark as not completed</button>
+            </form>
+        {% endif %}
+        <a class="btn btn-soft" href="{% url 'edittodo' todo.id %}">Edit task</a>
+        <a class="btn btn-outline-danger" href="{% url 'deletetodo' todo.id %}">Delete</a>
+    </div>
+</section>
+{% endblock %}

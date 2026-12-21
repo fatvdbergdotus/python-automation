@@ -1,0 +1,81 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<a href="{% url 'createtodo' %}">Create a new todo</a>.
+<h1>Your Todo List</h1>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>View</th>
+        <th>Complete</th>
+        <th>Delete</th>
+        <th>Edit</th>
+    </tr>
+    {% for todo in todos %}
+        <tr>
+            <td {% if todo.important %}bgcolor="yellow"{% endif %}>
+                {% if todo.important %}<b>{% endif %}<a href="{% url 'viewtodo' todo.id %}">{{ todo.title }}</a>{% if todo.important %}</b>{% endif %}
+            </td>
+            <td>
+                {% if todo.description %}
+                    {{ todo.description|truncatechars:50 }}
+                {% endif %}
+            </td>
+            <td>
+                    <form method="post" action="{% url 'viewtodo' todo.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">View</button>
+                    </form>
+            </td>
+            <td>
+                <form method="post" action="{% url 'completetodo' todo.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Complete</button>
+                </form>
+            </td>
+            <td>
+                <form method="post" action="{% url 'deletetodo' todo.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+            <td>
+                <a href="{% url 'edittodo' todo.id %}">Edit</a>
+            </td>
+        </tr>
+    {% empty %}
+        <li>No todos yet.</li>
+    {% endfor %}
+</table>
+<h2>Completed Todos</h2>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>View</th>
+    </tr>
+    {% for todo in todo_completed %}
+        <tr>
+            <td {% if todo.important %}bgcolor="yellow"{% endif %}>
+                {% if todo.important %}<b>{% endif %}<a href="{% url 'viewtodo' todo.id %}">{{ todo.title }}</a>{% if todo.important %}</b>{% endif %}
+            </td>
+            <td>
+                {% if todo.description %}
+                    {{ todo.description|truncatechars:50 }}
+                {% endif %}
+            </td>
+            <td>
+                <form method="post" action="{% url 'viewtodo' todo.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">View</button>
+                </form>
+            </td>
+        </tr>
+    {% empty %}
+        <li>No completed todos yet.</li>
+    {% endfor %}
+</table>
+
+{% endblock %}

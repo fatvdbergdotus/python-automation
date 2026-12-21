@@ -1,0 +1,79 @@
+{% extends 'todo/base.html' %}
+{% block title %}My tasks · Taskflow{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 page-heading">
+    <div>
+        <div class="eyebrow">Your workspace</div>
+        <h1>My tasks</h1>
+        <p class="subheading mb-0">Stay focused on what matters today.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'createtodo' %}">＋ Create a task</a>
+</div>
+
+<section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h4 mb-0">To do</h2>
+        <span class="text-secondary small">{{ todos|length }} active</span>
+    </div>
+    <div class="panel table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Task</th><th>Description</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for todo in todos %}
+                    <tr>
+                        <td>
+                            <a class="task-title" href="{% url 'viewtodo' todo.id %}">{{ todo.title }}</a>
+                            {% if todo.important %}<span class="important-tag">Important</span>{% endif %}
+                        </td>
+                        <td>{{ todo.description|default:"—"|truncatechars:65 }}</td>
+                        <td>
+                            <div class="action-group">
+                                <a class="btn btn-soft" href="{% url 'viewtodo' todo.id %}">View</a>
+                                <form class="m-0" method="post" action="{% url 'completetodo' todo.id %}">
+                                    {% csrf_token %}<button class="btn btn-outline-success" type="submit">Complete</button>
+                                </form>
+                                <a class="btn btn-outline-secondary" href="{% url 'edittodo' todo.id %}">Edit</a>
+                                <form class="m-0" method="post" action="{% url 'deletetodo' todo.id %}">
+                                    {% csrf_token %}<button class="btn btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty-state" colspan="3">You're all caught up. Create a task to get started.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h4 mb-0">Completed</h2>
+        <span class="text-secondary small">{{ todo_completed|length }} done</span>
+    </div>
+    <div class="panel table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Task</th><th>Description</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for todo in todo_completed %}
+                    <tr>
+                        <td>
+                            <a class="task-title text-secondary text-decoration-line-through" href="{% url 'viewtodo' todo.id %}">{{ todo.title }}</a>
+                            {% if todo.important %}<span class="important-tag">Important</span>{% endif %}
+                        </td>
+                        <td>{{ todo.description|default:"—"|truncatechars:65 }}</td>
+                        <td><a class="btn btn-soft btn-sm" href="{% url 'viewtodo' todo.id %}">View task</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty-state" colspan="3">Completed tasks will appear here.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'todo/base.html' %}
+{% block title %}Edit task · Taskflow{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="page-heading">
+            <div class="eyebrow">Make an adjustment</div>
+            <h1>Edit task</h1>
+            <p class="subheading">Update the details of your task.</p>
+        </div>
+        <section class="panel">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'todolist' %}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}
