@@ -1,6 +1,6 @@
 # Python Automation
 
-A collection of practical Python examples covering automation, APIs, files and folders, email, browser automation, web and desktop applications, Google Sheets, image processing, natural language processing, databases, SMS, audio, computer control, word puzzles, and miscellaneous utilities.
+A collection of practical Python examples covering automation, APIs, files and folders, email, browser automation, web and desktop applications, Google Sheets, image processing, natural language processing, databases, SMS, audio, computer control, word puzzles, Django web applications, and miscellaneous utilities.
 
 **Python files documented: 75**
 
@@ -28,6 +28,9 @@ A collection of practical Python examples covering automation, APIs, files and f
 - [19controlling_the_computer_audio_mouse_keyboard_and_screenshotting](#19controllingthecomputeraudiomousekeyboardandscreenshotting)
 - [20miscellaneous](#20miscellaneous)
 - [21taartpuzzle_and_paardesprongpuzzle](#21taartpuzzle_and_paardesprongpuzzle)
+- [22django_site_password_generator](#22django_site_password_generator)
+- [23django_site_personal_portfolio](#23django_site_personal_portfolio)
+- [24django_site_todo_woo](#24django_site_todo_woo)
 
 ## Python files
 
@@ -172,8 +175,8 @@ Every Python file in the repository is listed below. Descriptions are based on t
 | Python file | Description |
 |---|---|
 | [`00retrieve_data.py`](https://github.com/fatvdbergdotus/python-automation/blob/main/16sql/00retrieve_data.py) | Queries a SQLite database table named `ips` with several SELECT, filtering, ordering, and LIKE examples. |
-| [`01output_to_csv_excel_and_pdf.py`](https://github.com/fatvdbergdotberg/python-automation/blob/main/16sql/01output_to_csv_excel_and_pdf.py) | Reads SQLite data into Pandas and exports the result to CSV, Excel, and PDF formats. |
-| [`02insert_data_in_sql_table.py`](https://github.com/fatvdbergdotberg/python-automation/blob/main/16sql/02insert_data_in_sql_table.py) | Inserts a sample row into the SQLite `ips` table and commits the transaction. |
+| [`01output_to_csv_excel_and_pdf.py`](https://github.com/fatvdbergdotus/python-automation/blob/main/16sql/01output_to_csv_excel_and_pdf.py) | Reads SQLite data into Pandas and exports the result to CSV, Excel, and PDF formats. |
+| [`02insert_data_in_sql_table.py`](https://github.com/fatvdbergdotus/python-automation/blob/main/16sql/02insert_data_in_sql_table.py) | Inserts a sample row into the SQLite `ips` table and commits the transaction. |
 
 ### `17sms/`
 
@@ -220,6 +223,54 @@ Every Python file in the repository is listed below. Descriptions are based on t
 
 **Supporting data file:** [`wordlist_dutch.txt`](https://github.com/fatvdbergdotus/python-automation/blob/main/21taartpuzzle_and_paardesprongpuzzle/wordlist_dutch.txt) — Dutch word list downloaded from [OpenTaal](https://github.com/OpenTaal/opentaal-wordlist).
 
+### `22django_site_password_generator/`
+
+| Django project | Description |
+|---|---|
+| [`password_generator_project`](https://github.com/fatvdbergdotus/python-automation/tree/main/22django_site_password_generator/password_generator_project) | Django web application that generates customizable passwords. Users choose a password length and whether to include uppercase letters, numbers, and special characters. The interface uses Bootstrap and provides a separate result page with a copy-to-clipboard option and an About page. |
+
+**Main features:**
+- Customizable password length.
+- Uppercase and lowercase letters.
+- Optional numbers.
+- Optional special characters.
+- Copy generated passwords to the clipboard.
+- Bootstrap-based responsive interface.
+
+### `23django_site_personal_portfolio/`
+
+| Django project | Description |
+|---|---|
+| [`personal_portfolio_project`](https://github.com/fatvdbergdotus/python-automation/tree/main/23django_site_personal_portfolio/personal_portfolio_project) | Django-based personal portfolio website presenting professional information and projects stored in the database. Includes a project gallery with images and optional external links, a downloadable CV, and a blog section with a list of recent posts and individual blog detail pages. |
+
+**Main features:**
+- Dynamic portfolio projects stored in a Django database.
+- Project titles, descriptions, images and external URLs.
+- Professional profile and CV presentation.
+- Downloadable CV.
+- Integrated blog functionality.
+- Recent blog posts and individual blog detail pages.
+- Django models and database-backed content management.
+
+### `24django_site_todo_woo/`
+
+| Django project | Description |
+|---|---|
+| [`todowoo_project`](https://github.com/fatvdbergdotus/python-automation/tree/main/24django_site_todo_woo/todowoo_project) | Django task-management application with user registration, login, and logout. Authenticated users can create, view, edit, complete, reopen, and delete their own tasks. Tasks support descriptions and an importance flag, and the list separates active tasks from completed tasks. The interface is styled with Bootstrap. |
+
+**Main features:**
+- User registration and authentication.
+- Login and logout functionality.
+- Create, view and edit tasks.
+- Mark tasks as completed or reopen them.
+- Delete tasks.
+- Mark important tasks.
+- Separate active and completed task lists.
+- User-specific task management.
+- Django ORM and SQLite database.
+- Responsive Bootstrap interface.
+- Shared template structure and styling.
+
 ## Repository structure
 
 ```text
@@ -254,6 +305,12 @@ python-automation/
 │   ├── paardesprongpuzzle.py
 │   ├── dictionary.py
 │   └── wordlist_dutch.txt
+├── 22django_site_password_generator/
+│   └── password_generator_project/
+├── 23django_site_personal_portfolio/
+│   └── personal_portfolio_project/
+├── 24django_site_todo_woo/
+│   └── todowoo_project/
 └── README.md
 ```
 
@@ -276,11 +333,14 @@ python-automation/
 - **Audio** — editing, mixing, effects, and speech recognition.
 - **Computer control** — screenshots, audio, mouse/keyboard automation, system statistics, and drawing.
 - **Word puzzles** — printable Taartpuzzles and 3×3 Paardesprongpuzzles generated from a Dutch word list.
+- **Django web applications** — password generation, personal portfolio management, blogging and task management.
 - **Miscellaneous utilities** — translation, dictionaries, and QR codes.
 
 ## Installation
 
-Most scripts are standalone examples and require different dependencies. Install only the packages needed by the example you want to run. Examples include:
+Most scripts are standalone examples and require different dependencies. Install only the packages needed by the example you want to run.
+
+Examples include:
 
 ```bash
 pip install requests pandas fpdf pymupdf tabula-py
@@ -295,6 +355,7 @@ pip install twilio yagmail
 pip install pydub SpeechRecognition
 pip install mss sounddevice wavio pyttsx3 pyautogui pyperclip psutil
 pip install qrcode
+pip install django pillow
 ```
 
 Some examples also require external programs, data files, browser drivers, API credentials, Google service-account credentials, or local media files.
@@ -317,6 +378,22 @@ python taartpuzzle.py
 python paardesprongpuzzle.py
 ```
 
+For the Django projects, navigate to the relevant project directory, install Django and run the development server:
+
+```bash
+pip install django pillow
+python manage.py migrate
+python manage.py runserver
+```
+
+Open the development server at:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Each Django project has its own dependencies, settings and database. Run these commands from the directory containing the relevant `manage.py` file.
+
 ## Security and credentials
 
 Some scripts interact with external services and therefore require credentials or API keys. **Credentials should never be committed to a public repository.** Use environment variables or a local configuration file that is excluded by `.gitignore`.
@@ -325,6 +402,13 @@ Before publishing this repository, review scripts that contain service credentia
 
 Scripts that delete files, control the mouse/keyboard, send email/SMS, upload files, or access external accounts should be tested carefully before use.
 
+Django applications should also use secure production settings, including:
+- A private and securely generated `SECRET_KEY`.
+- `DEBUG = False` in production.
+- Properly configured `ALLOWED_HOSTS`.
+- HTTPS and secure session/CSRF cookie settings.
+- Environment variables for sensitive configuration.
+
 ## Notes
 
 - These are primarily educational and practical automation examples rather than a single integrated Python application.
@@ -332,6 +416,7 @@ Scripts that delete files, control the mouse/keyboard, send email/SMS, upload fi
 - Some examples depend on websites or APIs whose HTML, endpoints, authentication requirements, or terms may change.
 - Several scripts use hard-coded example filenames and paths; adapt them to your environment before execution.
 - The Taartpuzzle and Paardesprongpuzzle examples use a Dutch word list from OpenTaal.
+- The Django applications are separate projects and should be run independently.
 
 ## Repository
 
