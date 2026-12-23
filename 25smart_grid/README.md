@@ -1,62 +1,70 @@
-# Infiniot Smart Grid Kafka Demo
+# Simple Python Kafka Example
 
-A practical Python event-streaming project for an energy technology interview.
+A minimal Kafka producer/consumer example using Python and `confluent-kafka`.
 
-## Features
-- Smart-meter telemetry simulator
-- Kafka producer with `acks=all`, idempotence, retries, compression and meter-key partitioning
-- Consumer group, manual offset commits and at-least-once processing
-- Pydantic event validation and dead-letter topic
-- PostgreSQL persistence with unique event IDs for duplicate protection
-- Congestion alert topic
-- FastAPI read API, health endpoint and Prometheus metrics
-- Docker Compose, structured logs and pytest tests
+## Requirements
 
-## Run
-Requirements: Docker Desktop, Python 3.12+.
+- Docker Desktop
+- Python 3.10 or newer
 
-```bash
-cp .env.example .env
+## 1. Start Kafka
+
+Open PowerShell in this project folder:
+
+```powershell
 docker compose up -d
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+docker compose ps
 ```
 
-Terminal 1:
-```bash
-python -m app.consumer
-```
-Terminal 2:
-```bash
-uvicorn app.api:app --reload
-```
-Terminal 3:
-```bash
-python -m app.simulator --meters 12 --interval 0.5 --count 100
+## 2. Create a Python environment
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-API: http://localhost:8000/docs
-Health: http://localhost:8000/health
-Measurements: http://localhost:8000/measurements
-Grid status: http://localhost:8000/grid/status
-Metrics: http://localhost:8000/metrics
+If PowerShell blocks activation:
 
-## Kafka inspection
-```bash
-docker compose exec kafka kafka-topics --bootstrap-server localhost:29092 --list
-docker compose exec kafka kafka-consumer-groups --bootstrap-server localhost:29092 --describe --group grid-processors
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
 ```
 
-## Key design decisions
-- `meter_id` is the Kafka key. Events for a meter are routed to the same partition, preserving per-meter ordering within that partition.
-- Auto-commit is disabled. The consumer commits only after validation, processing and database persistence.
-- Kafka can redeliver after a crash between database commit and Kafka offset commit. A unique `event_id` in PostgreSQL makes persistence idempotent.
-- Invalid events are published to a DLQ before the source offset is committed.
-- This is at-least-once processing, not end-to-end exactly-once processing.
+## 3. Run the consumer
 
-## Production discussion points
-Schema Registry with Avro/Protobuf, TLS/SASL and ACLs, retry topics with delay, transactional outbox, Kubernetes, autoscaling, consumer-lag alerting, tracing, load testing and chaos testing.
+Open terminal 1:
 
-A useful interview demo: start two consumer instances with the same group ID and observe partition assignment/rebalancing. Then inject malformed JSON and inspect the DLQ.
+```powershell
+python consumer.py
+```
+
+## 4. Run the producer
+
+Open terminal 2:
+
+```powershell
+python producer.py
+```
+
+The producer sends ten JSON messages to the `temperature` topic. The consumer prints them.
+
+## 5. Stop Kafka
+
+```powershell
+docker compose down
+```
+
+## Concepts shown
+
+- Producer and consumer
+- Kafka topic (`temperature`)
+- Message key (`sensor_01`)
+- JSON serialization
+- Consumer group (`temperature-consumers`)
+- Delivery callback and producer flush
+- Independent producer and consumer processes
+
+## Note about offsets
+
+The consumer uses the `earliest` reset policy. This applies when the consumer group has no committed offset yet. To replay from the beginning, use a new `group.id` or reset the group's offsets while the consumer is stopped.
