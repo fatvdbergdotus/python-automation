@@ -142,7 +142,7 @@ class PaardesprongPuzzles:
             # Puzzle title
             story.append(
                 Paragraph(
-                    f"Paardesprong Puzzle {puzzle_number + 1}",
+                    f"Paardesprongpuzzel {puzzle_number + 1}",
                     title_style
                 )
             )
@@ -338,8 +338,8 @@ if __name__ == "__main__":
 
     puzzles = PaardesprongPuzzles(
         word_length=8,
-        number_of_puzzles=64,
-        puzzles_per_line=1
+        number_of_puzzles=24,
+        puzzles_per_line=4
     )
 
     # Print puzzles in console
