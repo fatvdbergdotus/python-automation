@@ -1,37 +1,70 @@
+import argparse
 import json
+import random
 import time
+from datetime import datetime, timezone
+from uuid import uuid4
 
 from confluent_kafka import Producer
 
-producer = Producer({"bootstrap.servers": "localhost:9092"})
+parser = argparse.ArgumentParser(description="Publish sensor events to Kafka")
+parser.add_argument("--name", required=True, help="Producer name, e.g. producer-1")
+parser.add_argument("--sensor", choices=["temperature", "humidity"], default="temperature")
+parser.add_argument("--count", type=int, default=10, help="0 means run continuously")
+parser.add_argument("--interval", type=float, default=1.0)
+args = parser.parse_args()
+
+producer = Producer({
+    "bootstrap.servers": "localhost:9092",
+    "client.id": args.name,
+    "acks": "all",
+    "enable.idempotence": True,
+})
 
 
 def delivery_report(error, message):
     if error:
-        print(f"Delivery failed: {error}")
+        print(f"[{args.name}] Delivery failed: {error}")
     else:
         print(
-            f"Delivered to {message.topic()} "
-            f"[partition {message.partition()}] at offset {message.offset()}"
+            f"[{args.name}] delivered to {message.topic()} "
+            f"partition={message.partition()} offset={message.offset()}"
         )
 
 
-for number in range(10):
-    event = {
-        "sensor_id": "sensor_01",
-        "temperature": 20 + number,
-    }
+sent = 0
+try:
+    while args.count == 0 or sent < args.count:
+        if args.sensor == "temperature":
+            value = round(random.uniform(18.0, 30.0), 2)
+            unit = "C"
+        else:
+            value = round(random.uniform(30.0, 80.0), 2)
+            unit = "%"
 
-    producer.produce(
-        topic="temperature",
-        key=event["sensor_id"],
-        value=json.dumps(event),
-        callback=delivery_report,
-    )
-    producer.poll(0)
-    print("Produced:", event)
-    time.sleep(1)
+        # A stable key keeps events for the same sensor on the same partition.
+        sensor_id = f"{args.sensor}-{args.name}"
+        event = {
+            "event_id": str(uuid4()),
+            "producer": args.name,
+            "sensor_id": sensor_id,
+            "sensor_type": args.sensor,
+            "value": value,
+            "unit": unit,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
 
-remaining = producer.flush(10)
-if remaining:
-    print(f"Warning: {remaining} message(s) were not delivered.")
+        producer.produce(
+            topic="sensor-readings",
+            key=sensor_id,
+            value=json.dumps(event),
+            callback=delivery_report,
+        )
+        producer.poll(0)
+        print(f"[{args.name}] produced {event}")
+        sent += 1
+        time.sleep(args.interval)
+finally:
+    remaining = producer.flush(10)
+    if remaining:
+        print(f"[{args.name}] WARNING: {remaining} message(s) still pending")
